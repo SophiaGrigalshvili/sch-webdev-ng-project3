@@ -27,4 +27,10 @@ export class Header {
   userBurger() {
     this.isUserBurgerOn.set(!this.isUserBurgerOn());
   }
+
+  isBurgerOn = signal<boolean>(false);
+
+  burger() {
+    this.isBurgerOn.set(!this.isBurgerOn());
+  }
 }

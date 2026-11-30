@@ -1,7 +1,12 @@
 <main>
   <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="welcomeDiv">
+      <h3>Welcome Back</h3>
+      <p>Sign in to your account</p>
+    </div>
+
     <div class="form-group">
-      <label for="email" class="form-label">Email address</label>
+      <label for="email" class="form-label">Email</label>
       <input
         type="email"
         id="email"
@@ -54,11 +59,13 @@
         <label for="remember">Remember me</label>
       </div>
 
-      <a routerLink="/reset-password">Forgot Password</a>
+      <a routerLink="/reset-password" class="reditectlink">Forgot Password?</a>
     </div>
 
     <button type="submit" class="submitBtn" [disabled]="authService.isLoading()">Sign in</button>
-  </form>
 
-  <a routerLink="/register">register form</a>
+    <p class="redirect">
+      Don't have an account? <span> <a routerLink="/register"  class="reditectlink">Sign up</a></span>
+    </p>
+  </form>
 </main>

@@ -1,55 +1,62 @@
 <main>
   <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
-    <div class="form-group">
-      <label for="firstName" class="form-label">First Name</label>
-      <input
-        type="text"
-        id="firstName"
-        name="firstName"
-        class="form-control"
-        placeholder="ex: john"
-        formControlName="firstName"
-        [class.invalid]="firstName.touched && firstName.invalid"
-      />
-      @if (firstName.touched && firstName.invalid) {
-        <div class="invalid-feedback">
-          @if (firstName?.errors?.['required']) {
-            <span>Firstname is required.</span>
-          }
-          @if (firstName?.errors?.['minLength']) {
-            <span>Fisrtname must be more than 3 characters</span>
-          }
-          @if (firstName?.errors?.['maxLength']) {
-            <span>Fisrtname must be less than 20 characters</span>
-          }
-        </div>
-      }
+    <div class="welcomeDiv">
+      <h3>Create Account</h3>
+      <p>Join us today</p>
     </div>
 
-    <div class="form-group">
-      <label for="lastName" class="form-label">Last Name</label>
-      <input
-        type="text"
-        id="lastName"
-        name="lastName"
-        class="form-control"
-        placeholder="ex: smith"
-        formControlName="lastName"
-        [class.invalid]="lastName.touched && lastName.invalid"
-      />
-      @if (lastName.touched && lastName.invalid) {
-        <div class="invalid-feedback">
-          @if (lastName?.errors?.['required']) {
-            <span>lastName is required.</span>
-          }
-          @if (lastName?.errors?.['minLength']) {
-            <span>lastName must be more than 3 characters</span>
-          }
-          @if (lastName?.errors?.['maxLength']) {
-            <span>lastName must be less than 20 characters</span>
-          }
-        </div>
-      }
+    <div class="namesDiv">
+      <div class="form-group">
+        <label for="firstName" class="form-label">First Name</label>
+        <input
+          type="text"
+          id="firstName"
+          name="firstName"
+          class="form-control"
+          placeholder="John"
+          formControlName="firstName"
+          [class.invalid]="firstName.touched && firstName.invalid"
+        />
+        @if (firstName.touched && firstName.invalid) {
+          <div class="invalid-feedback">
+            @if (firstName?.errors?.['required']) {
+              <span>Firstname is required.</span>
+            }
+            @if (firstName?.errors?.['minLength']) {
+              <span>Fisrtname must be more than 3 characters</span>
+            }
+            @if (firstName?.errors?.['maxLength']) {
+              <span>Fisrtname must be less than 20 characters</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input
+          type="text"
+          id="lastName"
+          name="lastName"
+          class="form-control"
+          placeholder="Doe"
+          formControlName="lastName"
+          [class.invalid]="lastName.touched && lastName.invalid"
+        />
+        @if (lastName.touched && lastName.invalid) {
+          <div class="invalid-feedback">
+            @if (lastName?.errors?.['required']) {
+              <span>lastName is required.</span>
+            }
+            @if (lastName?.errors?.['minLength']) {
+              <span>lastName must be more than 3 characters</span>
+            }
+            @if (lastName?.errors?.['maxLength']) {
+              <span>lastName must be less than 20 characters</span>
+            }
+          </div>
+        }
+      </div>
     </div>
 
     <div class="form-group">
@@ -59,7 +66,7 @@
         id="email"
         name="email"
         class="form-control"
-        placeholder="ex: you@example.com"
+        placeholder="you@example.com"
         formControlName="email"
         [class.invalid]="email.touched && email.invalid"
       />
@@ -107,7 +114,7 @@
     <button type="submit" class="submitBtn" [disabled]="authService.isLoading()">
       Create Account
     </button>
-  </form>
 
-  <a routerLink="/login">sign in page</a>
+    <p class="redirect">Already have an account? <a routerLink="/login">Sign in</a></p>
+  </form>
 </main>

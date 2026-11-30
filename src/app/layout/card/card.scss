@@ -236,3 +236,46 @@
     }
   }
 }
+
+@media (max-width: 835px) {
+  .notDetails {
+    .home {
+      width: 100%;
+
+      img {
+        height: 250px !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .cardBody {
+        gap: 20px;
+
+        h3 {
+          font-size: 35px;
+        }
+
+        h2 {
+          font-size: 35px;
+        }
+        .desc {
+          font-size: 22px;
+        }
+
+        button {
+          font-size: 20px;
+        }
+      }
+    }
+
+    .spicyDiv {
+      font-size: 18px;
+
+      padding: 5px 10px;
+
+      svg {
+        height: 17px !important;
+      }
+    }
+  }
+}

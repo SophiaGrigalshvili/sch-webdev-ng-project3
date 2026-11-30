@@ -63,6 +63,11 @@ header {
 
     .userBtn {
       position: relative;
+
+      svg {
+        height: 10px;
+        fill: white;
+      }
     }
 
     .userMenu {
@@ -114,5 +119,144 @@ header {
       opacity: 100%;
       scale: calc(100%);
     }
+
+    .burgerMenu {
+      display: none;
+    }
+  }
+}
+.burgerNav {
+  display: none;
+}
+
+@media (max-width: 835px) {
+  header {
+    padding: 0 40px;
+  }
+
+  .burgerMenu {
+    background-color: transparent;
+    border: none;
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+
+    cursor: pointer;
+
+    div {
+      height: 4px;
+      background-color: black;
+      border-radius: 50px;
+      width: 30px;
+    }
+  }
+
+  .dekstopView {
+    display: none;
+  }
+
+  .burgerNav {
+    position: fixed;
+    z-index: 1000;
+
+    display: flex;
+    width: 100%;
+    height: 100% !important;
+    top: 0;
+    right: -100%;
+
+    transition: all 0.6s ease-in-out;
+
+    > button {
+      width: 45%;
+      background-color: transparent;
+      border: none;
+    }
+
+    > div {
+      min-width: 270px;
+      width: 55%;
+      background-color: white;
+      border-left: 1px solid #e5e5e5;
+      padding: 20px;
+
+      gap: 10px;
+
+      display: flex;
+      flex-direction: column;
+    }
+
+    > div.active {
+      box-shadow: 0px 10px 300px 100px rgba(0, 0, 0, 0.101);
+    }
+
+    .userNav,
+    nav {
+      display: flex;
+      flex-direction: column;
+
+      gap: 10px;
+    }
+
+    nav {
+      border-bottom: 1px solid #e5e5e5;
+      padding-bottom: 10px;
+    }
+  }
+
+  .burgerNav.active {
+    right: 0;
+  }
+
+  .burgerMenuMobile {
+    gap: 15px;
+
+    width: fit-content;
+
+    margin-right: 20px;
+    margin-top: 5px;
+    padding: 5px 10px;
+
+    align-self: end;
+
+    .line1 {
+      transform: rotate(45deg) translate(5px) !important;
+    }
+
+    .line2 {
+      transform: rotate(-45deg) translate(5px) !important;
+    }
+    div {
+      width: 20px;
+    }
+  }
+
+  .mobileBtn {
+    background-color: transparent;
+    color: black;
+    padding: 14px 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+
+    cursor: pointer;
+    &:hover {
+      background-color: rgba(240, 239, 239, 0.452);
+    }
+  }
+
+  .orangeBtn {
+    &:hover {
+      background-color: #ff6b3511;
+    }
+  }
+
+  .logOutBtn {
+    &:hover {
+      background-color: rgba(255, 0, 0, 0.053);
+    }
+  }
+
+  .mobileBtn.active {
+    color: #ff6b35;
   }
 }

@@ -1,0 +1,148 @@
+main {
+  background-color: #fafafa;
+  padding: 60px 4%;
+  border-top: 1px solid #e5e5e5;
+
+  display: flex;
+  align-items: start;
+  justify-content: space-around;
+
+  > div {
+    width: 270px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    p {
+      color: #7e7e7e;
+      font-size: 19px;
+    }
+
+    h3 {
+      font-size: 23px;
+    }
+  }
+
+  .infoDiv {
+    h3 {
+      color: #ff6b35;
+      font-size: 25px;
+    }
+
+    .btnsDiv {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      svg {
+        height: 28px;
+      }
+
+      a {
+        fill: #7e7e7e;
+        cursor: pointer;
+
+        transition: 0.3s;
+        &:hover {
+          fill: #ff6b35;
+        }
+        &:first-child {
+          svg {
+            height: 26px;
+          }
+        }
+
+        &:nth-child(2) {
+          svg {
+            height: 30px;
+          }
+        }
+      }
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 15px;
+
+    color: #7e7e7e;
+
+    li {
+      font-size: 19px;
+    }
+  }
+
+  a {
+    color: #7e7e7e;
+    cursor: pointer;
+
+    transition: 0.3s;
+    &:hover {
+      color: #ff6b35;
+    }
+  }
+
+  .newletterSignup {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+
+    input {
+      padding: 10px;
+      background-color: #f4f4f4;
+      border: 1px solid #7e7e7e4e;
+      border-radius: 10px;
+
+      width: 100%;
+      box-shadow: 1px 1px 1px 2px #f4f4f4;
+
+      transition: 0.18s;
+      &:focus {
+        outline: none;
+        border: 1px solid #ff6b35;
+        box-shadow: 0px 0px 1px 3px #ff6b3560;
+      }
+    }
+
+    button {
+      background-color: #ff6b35;
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+
+      transition: 0.2s;
+
+      cursor: pointer;
+      &:hover {
+        background-color: #ff9829;
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  main {
+    padding: 60px 8%;
+    flex-direction: column;
+    row-gap: 45px;
+
+    > div {
+      width: 100%;
+    }
+
+    .newletterSignup {
+      button {
+        padding: 10px 22px !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 835px) {
+  main {
+    padding: 60px 5%;
+  }
+}

@@ -25,5 +25,46 @@
       <a class="btn dekstopView" routerLink="/login">Login</a>
       <a class="btn orangeBtn dekstopView" routerLink="/register">Sign up</a>
     }
+
+    <button class="burgerMenu" (click)="burger()">
+      <div class="line1"></div>
+      <div class="line2"></div>
+      <div class="line3"></div>
+    </button>
   </div>
 </header>
+
+<div class="burgerNav" [class.active]="isBurgerOn()">
+  <button (click)="burger()"></button>
+  <div class="menu" [class.active]="isBurgerOn()">
+    <button class="burgerMenu burgerMenuMobile" (click)="burger()">
+      <div class="line1"></div>
+      <div class="line2"></div>
+    </button>
+
+    @if (isLoggedIn) {
+      <p>Hello, {{ userService.userData()?.firstName }}</p>
+    }
+
+    <nav>
+      <a
+        class="mobileBtn"
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Home</a
+      >
+      <a class="mobileBtn" routerLink="/menu" routerLinkActive="active">Menu</a>
+    </nav>
+
+    <div class="userNav">
+      @if (isLoggedIn) {
+        <a class="mobileBtn" routerLink="/profile">Profile</a>
+        <button class="mobileBtn logOutBtn" (click)="authService.logout()">Log Out</button>
+      } @else {
+        <a class="mobileBtn" routerLink="/login">Login</a>
+        <a class="mobileBtn orangeBtn" routerLink="/register">Sign up</a>
+      }
+    </div>
+  </div>
+</div>
