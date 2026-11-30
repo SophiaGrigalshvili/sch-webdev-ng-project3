@@ -19,6 +19,9 @@ export class Details {
     if (id) {
       const NumId = Number(id);
       this.productService.getProductById(NumId);
+
+      //TEMPORARY
+      this.productService.getAllProducts(3, 1);
     }
   }
 }

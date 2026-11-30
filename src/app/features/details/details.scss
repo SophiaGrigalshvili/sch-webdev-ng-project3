@@ -26,3 +26,31 @@ main {
     font-size: 20px;
   }
 }
+
+.reccomendations {
+  padding: 20px 5%;
+  h3 {
+    margin: 40px 0;
+    font-size: 42px;
+  }
+
+  .similarWrapper {
+    display: flex;
+    gap: 1.5%;
+  }
+}
+
+@media (max-width: 990px) {
+  .similarWrapper {
+    display: flex;
+    gap: 30px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 610px) {
+  .similarWrapper {
+    flex-direction: column;
+  }
+}

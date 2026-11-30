@@ -29,3 +29,14 @@ export interface IMetaDataId {
   data: IProduct;
   meta: {};
 }
+
+export interface IMetaDataCategory {
+  data: ICategories[];
+  meta: {};
+}
+
+export interface ICategories {
+  name: string;
+  id: number;
+  canDelete: boolean;
+}

@@ -234,6 +234,67 @@
         }
       }
     }
+
+    .btnGroup {
+      background-color: white;
+      border: 1px solid #e5e5e5;
+
+      width: fit-content;
+      border-radius: 15px;
+      overflow: hidden;
+
+      font-size: 22px;
+
+      button {
+        background-color: white;
+
+        border: none;
+        padding: 10px 13px;
+        cursor: pointer;
+
+        border-radius: 10px;
+        transition: 0.3s;
+
+        font-size: 20px;
+        &:hover {
+          background-color: #e5e5e562;
+        }
+        &:disabled {
+          cursor: not-allowed;
+          background-color: #e5e5e562;
+        }
+      }
+
+      span {
+        padding: 10px 15px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .details {
+    img {
+      min-width: 35% !important;
+      max-width: 35% !important;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+  }
+  li {
+    font-size: 18px !important;
+  }
+}
+
+@media (max-width: 990px) {
+  .details {
+    flex-direction: column;
+
+    img {
+      min-width: 100% !important;
+      height: 100%;
+    }
   }
 }
 
@@ -276,6 +337,58 @@
       svg {
         height: 17px !important;
       }
+    }
+  }
+}
+
+@media (max-width: 610px) {
+  .details {
+    .infoDiv {
+      .ingredients {
+        ul {
+          display: flex !important;
+          flex-direction: column;
+        }
+      }
+    }
+  }
+
+  .menu {
+    width: 100%;
+
+    img {
+      height: 250px !important;
+      min-width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .cardBody {
+      gap: 20px;
+
+      h3 {
+        font-size: 35px;
+      }
+
+      h2 {
+        font-size: 35px;
+      }
+      .desc {
+        font-size: 22px;
+      }
+
+      button {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .spicyDiv {
+    font-size: 18px;
+
+    padding: 5px 10px;
+
+    svg {
+      height: 17px !important;
     }
   }
 }

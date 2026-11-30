@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ProductService } from '../../core/services/product-service';
 import { Card } from '../../layout/card/card';
 
@@ -40,5 +40,11 @@ export class Shop {
   ngOnInit() {
     this.productService.getAllProducts(this.pageLimit, this.currentPage);
     this.productService.getTotalNumOfProducts();
+  }
+
+  isFiltersVisible = signal<boolean>(false);
+
+  toggleFiltersDiv() {
+    this.isFiltersVisible.set(!this.isFiltersVisible());
   }
 }

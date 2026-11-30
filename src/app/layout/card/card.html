@@ -122,7 +122,11 @@
         <p>{{ dish.method }}</p>
       </div>
 
-      <div class="btnGroup"></div>
+      <div class="btnGroup">
+        <button (click)="increase(-1)" [disabled]="dishQuantity() <= 1 ? true : false">−</button>
+        <span> {{ dishQuantity() }} </span>
+        <button (click)="increase(1)">+</button>
+      </div>
 
       <button class="cartBtn">Add to Cart</button>
     </div>

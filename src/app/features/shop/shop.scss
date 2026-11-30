@@ -15,14 +15,26 @@ aside {
   width: fit-content;
   .title {
     display: flex;
-    flex-direction: column;
-    row-gap: 10px;
+    justify-content: space-between;
     height: 100px;
-    h3 {
-      font-size: 30px;
+
+    align-items: center;
+
+    .titleDiv {
+      display: flex;
+      flex-direction: column;
+      row-gap: 10px;
+      margin-bottom: 20px;
+      h3 {
+        font-size: 30px;
+      }
+      p {
+        color: #7e7e7e;
+      }
     }
-    p {
-      color: #7e7e7e;
+
+    button {
+      display: none;
     }
   }
 }
@@ -84,5 +96,64 @@ aside {
       border: none;
       cursor: pointer;
     }
+  }
+}
+
+@media (max-width: 1200px) {
+  .filtersBtn {
+    display: block !important;
+    padding: 10px;
+    height: fit-content;
+
+    border: 1px solid #e5e5e5;
+    background-color: #e5e5e562;
+    border-radius: 13px;
+
+    cursor: pointer;
+    transition: 0.3s;
+    &:hover {
+      background-color: #e5e5e5;
+    }
+  }
+
+  aside {
+    display: none;
+  }
+
+  aside.active {
+    display: block;
+  }
+
+  main {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 875px) {
+  .contentContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 85% !important;
+    .title {
+      width: 100% !important;
+    }
+    .cardContainer {
+      justify-content: center;
+      grid-template-columns: repeat(2, 275px) !important;
+    }
+  }
+}
+
+@media (max-width: 610px) {
+  .prodSect {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .cardContainer {
+    display: flex !important;
+    flex-direction: column;
+    width: 100% !important;
   }
 }

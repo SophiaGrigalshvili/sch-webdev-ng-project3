@@ -1,6 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
-import { IMetaData, IMetaDataId, IProduct, IProductData } from '../models/iproduct';
+import {
+  IMetaData,
+  IMetaDataCategory,
+  IMetaDataId,
+  IProduct,
+  IProductData,
+} from '../models/iproduct';
 
 @Service()
 export class ProductService {
@@ -20,6 +26,7 @@ export class ProductService {
 
   filteredProducts = signal<IProduct[]>([]);
   popularProducts = signal<IProduct[]>([]);
+
   productById = signal<IProduct | null>(null);
 
   allProducts = signal<IProduct[]>([]);
@@ -62,6 +69,8 @@ export class ProductService {
         this.productById.set(data.data);
 
         console.log(this.productById());
+
+        //get similar products
 
         this.isLoading.set(false);
       },

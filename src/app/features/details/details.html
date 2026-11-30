@@ -15,5 +15,15 @@
         }
       </div>
     </div>
+
+    <div class="reccomendations">
+      <h3>You May Also Like</h3>
+
+      <div class="similarWrapper">
+        @for (recc of productService.productsData(); track recc.id) {
+          <app-card [dish]="recc" [isMenu]="true"></app-card>
+        }
+      </div>
+    </div>
   }
 </main>
