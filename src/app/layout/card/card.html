@@ -16,7 +16,7 @@
         </p>
         <h2>${{ dish.price }}</h2>
 
-        <button>Add To Cart</button>
+        <button (click)="cartService.addToCart(dish.id)">Add To Cart</button>
       </div>
 
       @if (dish.spiciness > 0) {
@@ -50,7 +50,7 @@
         </p>
         <h2>${{ dish.price }}</h2>
 
-        <button>Add To Cart</button>
+        <button (click)="cartService.addToCart(dish.id)">Add To Cart</button>
       </div>
 
       @if (dish.spiciness > 0) {
@@ -128,7 +128,9 @@
         <button (click)="increase(1)">+</button>
       </div>
 
-      <button class="cartBtn">Add to Cart</button>
+      <button class="cartBtn" (click)="cartService.addToCart(dish.id, dishQuantity())">
+        Add to Cart
+      </button>
     </div>
   </div>
 } @else {

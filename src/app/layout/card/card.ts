@@ -2,6 +2,8 @@ import { Component, EventEmitter, inject, Input, Output, signal } from '@angular
 import { ProductService } from '../../core/services/product-service';
 import { IProduct } from '../../core/models/iproduct';
 import { RouterLink } from '@angular/router';
+import { CartService } from '../../core/services/cart-service';
+import { AuthService } from '../../core/services/auth-service';
 
 @Component({
   imports: [RouterLink],
@@ -10,6 +12,9 @@ import { RouterLink } from '@angular/router';
   templateUrl: './card.html',
 })
 export class Card {
+  cartService = inject(CartService);
+  authService = inject(AuthService)
+
   @Input() dish!: IProduct;
   @Input() isDetails: boolean = false;
   @Input() isHome: boolean = false;
@@ -19,6 +24,8 @@ export class Card {
 
   goToDetailsPage() {
     this.dishId.emit(this.dish.id);
+
+    
   }
 
   dishQuantity = signal<number>(1);

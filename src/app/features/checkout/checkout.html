@@ -1,0 +1,62 @@
+<main>
+  @if (!authService.isLoggedIn()) {
+    <div class="empty">
+      <p>log in to get cart</p>
+    </div>
+  } @else {
+    @if (authService.isLoading() || cartService.isLoading()) {
+      <div class="empty">
+        <span class="loader"></span>
+      </div>
+    } @else if (cartService.errorMsg()) {
+      <div class="empty">
+        <p>{{ cartService.errorMsg() }}</p>
+      </div>
+    } @else {
+      <h2>Shopping Cart</h2>
+
+      <p class="grayTxt">{{ cartService.cartTotalItems() }} items</p>
+
+      <div>
+        <div class="cartItemsContainer">
+          @for (item of cartService.cartData(); track item.id) {
+            <p>{{ item.product.name }} | {{ item.quantity }}</p>
+            <div>
+              <div class="btnGroup">
+                <button (click)="cartService.changeQuantity(item.id, -1, true)">−</button>
+                <span> {{ item.quantity }} </span>
+                <button (click)="cartService.changeQuantity(item.id, 1, true)">+</button>
+              </div>
+
+              <button
+                (click)="authService.refreshAccessToken(); cartService.deleteFromCart(item.id)"
+              >
+                delete
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="checkoutSect">
+          <h2>Order Summary</h2>
+          <div class="totalsDiv">
+            <div class="totals">
+              <p class="grayTxt">Subtotal</p>
+              <p>${{ cartService.cartTotalPrice() }}</p>
+            </div>
+            <div class="totals">
+              <p class="grayTxt">Tax (10%)</p>
+              @let tax = (cartService.cartTotalPrice() * 0.1).toFixed(2);
+              <p>${{ tax }}</p>
+            </div>
+            <div class="totals finalPrice">
+              <h2>Total</h2>
+              @let totalPrice = cartService.cartTotalPrice() + tax;
+              <h2 class="price">${{ totalPrice }}</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+</main>

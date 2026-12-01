@@ -15,21 +15,22 @@ export class EmailVerify {
   private fb = inject(FormBuilder);
 
   verificationForm: FormGroup = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
+    // email: ['', [Validators.required, Validators.email]],
     code: ['', [Validators.required]],
   });
 
-  get email() {
-    return this.verificationForm.controls['email'];
-  }
+  // get email() {
+  //   return this.verificationForm.controls['email'];
+  // }
 
   get code() {
     return this.verificationForm.controls['code'];
   }
 
   onSubmit() {
+
     const userCode: IVerifyMailRequest = {
-      email: this.verificationForm.value.email,
+      email: this.authService.userEmail(),
       code: this.verificationForm.value.code,
     };
 

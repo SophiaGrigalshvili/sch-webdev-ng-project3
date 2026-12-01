@@ -26,6 +26,8 @@ export class AuthService {
 
   isLoggedIn = computed(() => this.access_token());
 
+  userEmail = signal<string | null>(null);
+
   constructor() {
     if (sessionStorage.getItem('access_token')) {
       this.access_token.set(sessionStorage.getItem('access_token'));
@@ -43,8 +45,11 @@ export class AuthService {
     this.http.post<IRegisterResponce>(`${this.BASE_URL}/api/auth/register`, userData).subscribe({
       next: (data) => {
         console.log('signed up sucessfully', data);
-        this.isLoading.set(false);
 
+        this.userEmail.set(userData.email);
+        console.log(this.userEmail());
+
+        this.isLoading.set(false);
         this.router.navigate(['/verify']);
       },
       error: (err) => {
@@ -76,14 +81,6 @@ export class AuthService {
           sessionStorage.setItem('refresh_token', rToken);
         }
 
-        // console.log(this.access_token());
-        // console.log(this.refresh_token());
-        // console.log('data from meta');
-        // console.log(data.data.accessToken);
-        // console.log(data.data.refreshToken);
-
-        // console.log('------------------------------------');
-
         if (!data.data.isVerified) {
           this.isLoading.set(false);
           this.router.navigate(['/verify']);
@@ -106,23 +103,34 @@ export class AuthService {
     this.isLoading.set(true);
     this.errorMsg.set(null);
 
-    this.http.put<ILoginResponse>(`${this.BASE_URL}/api/auth/verify-email`, userData).subscribe({
-      next: (data) => {
-        console.log('verified sucessfully');
-        this.router.navigate([`/`]);
+    this.http
+      .put<ILoginMetaDataResp>(`${this.BASE_URL}/api/auth/verify-email`, userData)
+      .subscribe({
+        next: (data) => {
+          console.log('verified sucessfully');
 
-        this.isLoading.set(false);
-      },
-      error: (err) => {
-        console.log('verification error:', err);
-        this.errorMsg.set('couldnt verify account');
+          this.access_token.set(data.data.accessToken);
+          this.refresh_token.set(data.data.refreshToken);
 
-        this.isLoading.set(false);
-      },
-    });
+          const aToken = data.data.accessToken;
+          const rToken = data.data.refreshToken;
+
+          sessionStorage.setItem('access_token', aToken);
+          sessionStorage.setItem('refresh_token', rToken);
+          this.router.navigate([`/`]);
+
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          console.log('verification error:', err);
+          this.errorMsg.set('couldnt verify account');
+
+          this.isLoading.set(false);
+        },
+      });
   }
 
-  resendVerificationCode(email: string) {
+  resendVerificationCode(email: string | null) {
     this.isLoading.set(true);
     this.errorMsg.set(null);
 
@@ -135,7 +143,7 @@ export class AuthService {
         },
         error: (err) => {
           console.log('code resend error:', err);
-          this.errorMsg.set('err.error.detail');
+          this.errorMsg.set('error in resending code!');
 
           this.isLoading.set(false);
         },

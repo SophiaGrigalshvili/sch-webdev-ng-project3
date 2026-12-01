@@ -14,12 +14,23 @@
   <div class="btnsDiv">
     <a class="btn" routerLink="/cart"> 🛒 </a>
 
-    @if (isLoggedIn) {
+    @if (authService.isLoggedIn()) {
       <a class="btn orangeBtn dekstopView userBtn" (click)="userBurger()">👤</a>
       <div class="userMenu desktopView" [class.active]="isUserBurgerOn()">
         <p>Hello: {{ userService.userData()?.firstName }}</p>
-        <a class="btn userNavBtn" style="margin-bottom: 0px" routerLink="/profile">Profile</a>
-        <button class="btn userNavBtn logOutBtn" (click)="authService.logout()">Log Out</button>
+        <a
+          class="btn userNavBtn"
+          style="margin-bottom: 0px"
+          routerLink="/profile"
+          (click)="authService.refreshAccessToken()"
+          >Profile</a
+        >
+        <button
+          class="btn userNavBtn logOutBtn"
+          (click)="authService.refreshAccessToken(); authService.logout()"
+        >
+          Log Out
+        </button>
       </div>
     } @else {
       <a class="btn dekstopView" routerLink="/login">Login</a>
@@ -42,8 +53,10 @@
       <div class="line2"></div>
     </button>
 
-    @if (isLoggedIn) {
-      <p>Hello, {{ userService.userData()?.firstName }}</p>
+    @if (authService.isLoggedIn()) {
+      <p class="greeting">
+        Hello, <span>{{ userService.userData()?.firstName }}</span>
+      </p>
     }
 
     <nav>
@@ -58,9 +71,16 @@
     </nav>
 
     <div class="userNav">
-      @if (isLoggedIn) {
-        <a class="mobileBtn" routerLink="/profile">Profile</a>
-        <button class="mobileBtn logOutBtn" (click)="authService.logout()">Log Out</button>
+      @if (authService.isLoggedIn()) {
+        <a class="mobileBtn" routerLink="/profile" (click)="authService.refreshAccessToken()"
+          >Profile</a
+        >
+        <button
+          class="mobileBtn logOutBtn"
+          (click)="authService.refreshAccessToken(); authService.logout()"
+        >
+          Log Out
+        </button>
       } @else {
         <a class="mobileBtn" routerLink="/login">Login</a>
         <a class="mobileBtn orangeBtn" routerLink="/register">Sign up</a>

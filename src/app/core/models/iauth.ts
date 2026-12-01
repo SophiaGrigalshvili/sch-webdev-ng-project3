@@ -21,7 +21,7 @@ export interface ILoginResponse {
 }
 
 export interface IVerifyMailRequest {
-  email: string;
+  email: string | null;
   code: string;
 }
 

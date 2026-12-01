@@ -1,0 +1,52 @@
+main {
+  padding: 40px 4%;
+
+  h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+  }
+
+  > p {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+}
+
+.btnGroup {
+  background-color: white;
+  border: 1px solid #e5e5e5;
+
+  width: fit-content;
+  border-radius: 15px;
+  overflow: hidden;
+
+  font-size: 22px;
+
+  button {
+    background-color: white;
+
+    border: none;
+    padding: 10px 13px;
+    cursor: pointer;
+
+    border-radius: 10px;
+    transition: 0.3s;
+
+    font-size: 20px;
+    &:hover {
+      background-color: #e5e5e562;
+    }
+    &:disabled {
+      cursor: not-allowed;
+      background-color: #e5e5e562;
+    }
+  }
+
+  span {
+    padding: 10px 15px;
+  }
+}
+
+.grayTxt {
+  color: #737373;
+}

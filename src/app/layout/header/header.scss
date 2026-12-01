@@ -250,7 +250,18 @@ header {
     }
   }
 
+  .greeting {
+    padding: 14px;
+    border-bottom: 1px solid #e5e5e5;
+    span {
+      text-transform: capitalize;
+    }
+  }
+
   .logOutBtn {
+    border: none;
+    text-align: start;
+    font-size: 20px;
     &:hover {
       background-color: rgba(255, 0, 0, 0.053);
     }

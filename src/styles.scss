@@ -16,6 +16,20 @@ a {
   text-decoration: none;
 }
 
+.empty {
+  height: 100%;
+  padding: 50px 0;
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  p {
+    color: #7e7e7e;
+    font-size: 20px;
+  }
+}
+
 //loader animation
 .loader {
   --color-1: #f9f4f2;

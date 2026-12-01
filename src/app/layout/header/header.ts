@@ -13,12 +13,10 @@ export class Header {
   userService = inject(UserService);
   authService = inject(AuthService);
 
-  isLoggedIn: boolean = false;
-
   ngOnInit() {
     if (this.authService.isLoggedIn()) {
       this.userService.getUser();
-      this.isLoggedIn = true;
+      this.authService.refreshAccessToken();
     }
   }
 

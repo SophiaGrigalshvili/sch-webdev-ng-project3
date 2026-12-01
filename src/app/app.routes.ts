@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import { Home } from './features/home/home';
 import { Shop } from './features/shop/shop';
 import { Details } from './features/details/details';
-import { Cart } from './features/cart/cart';
 import { Registration } from './features/auth/registration/registration';
 import { Login } from './features/auth/login/login';
 import { EmailVerify } from './features/auth/email-verify/email-verify';
@@ -12,6 +11,9 @@ import { User } from './features/user/user/user';
 import { UserDetails } from './features/user/user-details/user-details';
 import { ChangePsword } from './features/user/change-psword/change-psword';
 import { AccSettings } from './features/user/acc-settings/acc-settings';
+import { Checkout } from './features/checkout/checkout';
+import { authGuard } from './core/guards/auth-guard';
+import { userGuard } from './core/guards/user-guard';
 
 export const routes: Routes = [
   {
@@ -30,38 +32,44 @@ export const routes: Routes = [
     title: 'Foodie | Details',
   },
   {
-    path: 'Cart',
-    component: Cart,
+    path: 'cart',
+    component: Checkout,
     title: 'Foodie | Cart',
   },
   {
     path: 'register',
     component: Registration,
     title: 'Foodie | Sign Up',
+    canActivate: [authGuard],
   },
   {
     path: 'login',
     component: Login,
     title: 'Foodie | Sign In',
+    canActivate: [authGuard],
   },
   {
     path: 'verify',
     component: EmailVerify,
     title: 'Foodie | Verify',
+    canActivate: [authGuard],
   },
   {
     path: 'reset-password',
     component: ResetPassword,
     title: 'Foodie | Reset Password',
+    canActivate: [authGuard],
   },
   {
     path: 'reset-password/token=:token',
     component: ResetPasswordTokenPage,
     title: 'Foodie | Reset Password',
+    canActivate: [authGuard],
   },
   {
     path: 'profile',
     component: User,
+    canActivate: [userGuard],
     children: [
       {
         path: '',
