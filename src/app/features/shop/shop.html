@@ -1,6 +1,61 @@
 <main>
   <aside [class.active]="isFiltersVisible()">
-    <p>filters go here</p>
+    <h3>Filters</h3>
+
+    <div class="formControl">
+      <label for="query" class="formLabel">Search</label>
+      <input
+        type="search"
+        class="formSearch"
+        id="query"
+        name="query"
+        placeholder="Search Dishes..."
+        [(ngModel)]="queryInput"
+        (keyup)="updateFilters({ Query: queryInput })"
+      />
+    </div>
+
+    <div class="formControl">
+      <label for="caregories" class="formLabel"> Categories </label>
+      <div class="catrgotyWrapper">
+        @for (category of productService.categories(); track category.id) {
+          <div class="caregoryDiv">
+            @let categoryStr = category.id.toString();
+            <button (click)="updateFilters({ CategoryId: categoryStr })">x</button>
+            <p>{{ category.name }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="formControlSwitch">
+      <label for="vegetarian" class="formLabel">Vegetarian Only</label>
+      <button
+        (click)="
+          changeVegetarian();
+          boolToString(isVegetarian());
+          updateFilters({ Vegetarian: isVegetarianStr() })
+        "
+        class="vegBtn"
+        [class.active]="isVegetarian()"
+      >
+        <div>x</div>
+      </button>
+    </div>
+
+    <div class="formControlSwitch">
+      <label for="spiciness" class="formLabel">Spiciness (0-5)</label>
+      <input
+        type="range"
+        class="formRange"
+        id="spicy"
+        name="spicy"
+        min="0"
+        max="5"
+        [(ngModel)]="spicyValue"
+        (change)="updateFilters({ Spiciness: spicyValue })"
+      />
+    </div>
   </aside>
 
   <section class="contentContainer">
@@ -8,7 +63,7 @@
       <div class="titleDiv">
         <h3>Menu</h3>
         @if (!productService.isLoading()) {
-          <p>Showing {{ productService.numOfProducts }} products</p>
+          <p>Showing {{ productService.productsData().length }} products</p>
         } @else {
           <span></span>
         }
@@ -43,7 +98,11 @@
       </section>
 
       <section class="pageination">
-        @if (!productService.totalIsLoading()) {
+        @if (
+          !productService.totalIsLoading() &&
+          !productService.isLoading() &&
+          productService.allProducts().length > 10
+        ) {
           @if (!productService.hasMore() || currentPage != 1) {
             <button (click)="changePage(currentPage - 1)">< Previous</button>
           }

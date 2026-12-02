@@ -13,7 +13,8 @@ import { AuthService } from '../../core/services/auth-service';
 })
 export class Card {
   cartService = inject(CartService);
-  authService = inject(AuthService)
+  authService = inject(AuthService);
+
 
   @Input() dish!: IProduct;
   @Input() isDetails: boolean = false;
@@ -24,8 +25,6 @@ export class Card {
 
   goToDetailsPage() {
     this.dishId.emit(this.dish.id);
-
-    
   }
 
   dishQuantity = signal<number>(1);

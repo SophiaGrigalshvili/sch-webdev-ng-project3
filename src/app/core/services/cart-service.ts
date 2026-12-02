@@ -15,6 +15,7 @@ export class CartService {
 
   isLoading = signal<boolean>(false);
   errorMsg = signal<string | null>(null);
+  popupMsg = signal<string | null>(null);
 
   prodIsLoading = signal<boolean>(false);
 
@@ -22,8 +23,9 @@ export class CartService {
   cartTotalPrice = signal<number>(0);
   cartTotalItems = signal<number>(0);
 
-  totalPrice = signal<number>(0)
+  tax = signal<number>(0);
 
+  totalPrice = computed(() => this.cartTotalPrice() + this.tax());
 
   getCart() {
     this.isLoading.set(true);
@@ -43,6 +45,9 @@ export class CartService {
         this.cartData.set(data.data.items);
         this.cartTotalItems.set(data.data.totalItems);
         this.cartTotalPrice.set(data.data.totalPrice);
+
+        const updatedTax = Number((this.cartTotalPrice() * 0.1).toFixed(2));
+        this.tax.set(updatedTax);
 
         this.isLoading.set(false);
       },
@@ -83,7 +88,8 @@ export class CartService {
               },
               error: (err) => {
                 console.log('error in adding to cart', err);
-                this.errorMsg.set('error adding to cart');
+                this.errorMsg.set(err.error.detail);
+                console.log('msg:', this.errorMsg());
 
                 this.isLoading.set(false);
               },
@@ -121,11 +127,14 @@ export class CartService {
           return;
         }
 
-        if ((newQty === 1)) {
+        if (newQty === 1) {
           this.cartTotalPrice.set(this.cartTotalPrice() + product.product.price);
-        } else if ((newQty === -1)) {
+        } else if (newQty === -1) {
           this.cartTotalPrice.set(this.cartTotalPrice() - product.product.price);
         }
+
+        const updatedTax = Number((this.cartTotalPrice() * 0.1).toFixed(2));
+        this.tax.set(updatedTax);
 
         this.http
           .put<ICheckoutResp>(`${this.BASE_URL}/api/cart/edit-quantity`, updatedProduct)
@@ -203,6 +212,9 @@ export class CartService {
             this.cartTotalPrice.set(this.cartTotalPrice() - productPrice);
           }
 
+          const updatedTax = Number((this.cartTotalPrice() * 0.1).toFixed(2));
+          this.tax.set(updatedTax);
+
           this.cartTotalItems.set(this.cartTotalItems() - 1);
 
           const updatedCart = computed(() => this.cartData().filter((p) => p.id !== productId));
@@ -218,5 +230,37 @@ export class CartService {
           this.isLoading.set(false);
         },
       });
+  }
+
+  checkout() {
+    this.isLoading.set(true);
+    this.errorMsg.set(null);
+
+    this.http.post<any>(`${this.BASE_URL}/api/cart/checkout`, '').subscribe({
+      next: (data) => {
+        console.log(data);
+
+        if (!data.isSuccess) {
+          this.errorMsg.set(data.error.message);
+
+          this.isLoading.set(false);
+          return;
+        }
+
+        this.cartData.set([]);
+        this.cartTotalPrice.set(0);
+        this.cartTotalItems.set(0);
+
+        this.popupMsg.set('thank you for your purchase!');
+
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.log('error in checkout', err);
+        this.errorMsg.set(err.error.detail);
+
+        this.isLoading.set(false);
+      },
+    });
   }
 }

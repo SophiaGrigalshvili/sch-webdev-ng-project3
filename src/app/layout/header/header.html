@@ -15,7 +15,11 @@
     <a class="btn" routerLink="/cart"> 🛒 </a>
 
     @if (authService.isLoggedIn()) {
-      <a class="btn orangeBtn dekstopView userBtn" (click)="userBurger()">👤</a>
+      <a
+        class="btn orangeBtn dekstopView userBtn"
+        (click)="userBurger(); authService.refreshAccessToken()"
+        >👤</a
+      >
       <div class="userMenu desktopView" [class.active]="isUserBurgerOn()">
         <p>Hello: {{ userService.userData()?.firstName }}</p>
         <a

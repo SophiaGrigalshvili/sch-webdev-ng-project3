@@ -20,8 +20,11 @@ export class Details {
       const NumId = Number(id);
       this.productService.getProductById(NumId);
 
-      //TEMPORARY
-      this.productService.getAllProducts(3, 1);
+      //DOESNT WORK!!
+      let categoryId = this.productService.productById()?.categoryId;
+      console.log('category id', categoryId);
+
+      this.productService.getSimilarItems(categoryId);
     }
   }
 }

@@ -1,11 +1,14 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
 import {
+  ICategories,
   IMetaData,
   IMetaDataCategory,
   IMetaDataId,
   IProduct,
   IProductData,
+  IProductsFilters,
+  IProductsFiltersParam,
 } from '../models/iproduct';
 
 @Service()
@@ -24,13 +27,15 @@ export class ProductService {
   productsData = signal<IProduct[]>([]);
   numOfProducts = 0;
 
-  filteredProducts = signal<IProduct[]>([]);
+  similarProducts = signal<IProduct[]>([]);
   popularProducts = signal<IProduct[]>([]);
 
   productById = signal<IProduct | null>(null);
 
   allProducts = signal<IProduct[]>([]);
   totalProducts = 0;
+
+  categories = signal<ICategories[]>([]);
 
   getAllProducts(Take = 100, Page = 1) {
     this.isLoading.set(true);
@@ -104,5 +109,131 @@ export class ProductService {
         this.totalIsLoading.set(false);
       },
     });
+  }
+
+  getCategories() {
+    this.isLoading.set(true);
+    this.errorMsg.set(null);
+
+    this.http.get<IMetaDataCategory>(`${this.BASE_URL}/api/categories`).subscribe({
+      next: (data) => {
+        this.categories.set(data.data);
+
+        console.log('categories:', this.categories());
+
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        console.log('error in getting categories:', err);
+
+        this.errorMsg.set(err.error.detail);
+        console.log(this.errorMsg());
+
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  stringToBoolean(str: string | undefined | null): boolean {
+    if (!str) {
+      return false;
+    }
+    return str.trim().toLocaleLowerCase() === 'true';
+  }
+
+  filterProducts(
+    filters: IProductsFilters,
+    Take: number = 100,
+    Page: number = 1,
+    getMaxNum: boolean = true,
+  ) {
+    console.log('--------------------------');
+    this.isLoading.set(true);
+    this.errorMsg.set(null);
+
+    this.totalIsLoading.set(true);
+
+    let params = new HttpParams()
+      .set('Take', Take)
+      .set('Page', Page)
+      .set('MaxPrice', 100)
+      .set('MinPrice', 0)
+      .set('Query', '')
+      .set('Rate', 0)
+      .set('Vegetarian', false)
+      .set('Category', 0);
+
+    const apiParams: Record<string, string> = {
+      Query: filters.Query,
+      Vegetarian: filters.Vegetarian,
+      Rate: filters.Rate,
+      Spiciness: filters.Spiciness,
+      MinPrice: filters.MinPrice,
+      MaxPrice: filters.MaxPrice,
+      CategoryId: filters.CategoryId,
+    };
+
+    for (const [key, value] of Object.entries(apiParams)) {
+      if (value) {
+        params = params.set(key, value);
+      }
+    }
+
+    console.log('filters:', Object.entries(apiParams));
+
+    this.http.get<IMetaData>(`${this.BASE_URL}/api/products/filter`, { params }).subscribe({
+      next: (data) => {
+        if (getMaxNum) {
+          this.allProducts.set(data.data.products);
+          this.totalProducts = this.allProducts().length;
+
+          console.log('total number of products:', this.totalProducts, this.allProducts().length);
+
+          this.totalIsLoading.set(false);
+
+          return;
+        }
+
+        this.productsData.set(data.data.products);
+        console.log('currently displaying:', this.productsData());
+        this.hasMore.set(data.data.hasMore);
+
+        this.isLoading.set(false);
+        this.totalIsLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMsg.set('couldnt get filtered products!');
+        console.log(this.errorMsg(), err);
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  getFilteredCount(filters: IProductsFilters, Take: number = 100, Page: number = 1) {}
+
+  getSimilarItems(categoryId: number | undefined) {
+    console.log('--------------------------');
+    this.isLoading.set(true);
+    this.errorMsg.set(null);
+
+    console.log(categoryId);
+
+    this.http
+      .get<IMetaData>(
+        `${this.BASE_URL}/api/products/filter?Take=100&Page=1&Query=&Vegetarian=false&Rate=1&MinPrice=1&MaxPrice=100&CatrgoryId=${categoryId}`,
+      )
+      .subscribe({
+        next: (data) => {
+          this.similarProducts.set(data.data.products.sort((a, b) => b.rate - a.rate).slice(0, 3));
+          console.log('similar:', this.similarProducts());
+
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          this.errorMsg.set('couldnt get similar products!');
+          console.log(this.errorMsg(), err);
+          this.isLoading.set(false);
+        },
+      });
   }
 }

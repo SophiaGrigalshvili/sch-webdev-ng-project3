@@ -1,3 +1,4 @@
+
 export interface IProduct {
   id: number;
   name: 'string';
@@ -39,4 +40,24 @@ export interface ICategories {
   name: string;
   id: number;
   canDelete: boolean;
+}
+
+export interface IProductsFilters {
+  Query: string;
+  Vegetarian: string;
+  Rate: string;
+  Spiciness: string;
+  MinPrice: string;
+  MaxPrice: string;
+  CategoryId: string;
+}
+
+export interface IProductsFiltersParam {
+  Query: string;
+  Vegetarian: boolean;
+  Rate: number;
+  Spiciness: number;
+  MinPrice: number;
+  MaxPrice: number;
+  CategoryId: number;
 }

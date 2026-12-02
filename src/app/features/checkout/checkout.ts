@@ -1,5 +1,5 @@
 import { UserService } from './../../core/services/user-service';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CartService } from '../../core/services/cart-service';
 import { AuthService } from '../../core/services/auth-service';
 
@@ -12,6 +12,8 @@ import { AuthService } from '../../core/services/auth-service';
 export class Checkout {
   cartService = inject(CartService);
   authService = inject(AuthService);
+
+
 
   ngOnInit() {
     if (this.authService.isLoggedIn()) {

@@ -1,7 +1,7 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const apikeyInterceptor: HttpInterceptorFn = (req, next) => {
-  const X_STEP_KEY: string = '82259d35-6e01-4be6-abb0-33cceaea911f';
+  const X_STEP_KEY: string = '784a2f64-1b53-41f1-a279-6249f899de27';
   let newReq = req.clone({
     setHeaders: {
       'X-STEP-KEY': X_STEP_KEY,

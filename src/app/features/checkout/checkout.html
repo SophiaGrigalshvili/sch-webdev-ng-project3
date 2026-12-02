@@ -46,15 +46,17 @@
             </div>
             <div class="totals">
               <p class="grayTxt">Tax (10%)</p>
-              @let tax = (cartService.cartTotalPrice() * 0.1).toFixed(2);
-              <p>${{ tax }}</p>
+
+              <p>${{ cartService.tax() }}</p>
             </div>
             <div class="totals finalPrice">
               <h2>Total</h2>
-              @let totalPrice = cartService.cartTotalPrice() + tax;
-              <h2 class="price">${{ totalPrice }}</h2>
+
+              <h2 class="price">${{ cartService.totalPrice() }}</h2>
             </div>
           </div>
+
+          <button (click)="cartService.checkout()">Proceed To Checkout</button>
         </div>
       </div>
     }

@@ -56,6 +56,8 @@ export class AuthService {
         console.log('registration error:', err);
 
         this.errorMsg.set(err.error.detail);
+        console.log('msg:', this.errorMsg());
+
         this.isLoading.set(false);
       },
     });
@@ -123,7 +125,8 @@ export class AuthService {
         },
         error: (err) => {
           console.log('verification error:', err);
-          this.errorMsg.set('couldnt verify account');
+          this.errorMsg.set(err.error.detail);
+          console.log('msg:', this.errorMsg());
 
           this.isLoading.set(false);
         },
@@ -143,8 +146,8 @@ export class AuthService {
         },
         error: (err) => {
           console.log('code resend error:', err);
-          this.errorMsg.set('error in resending code!');
-
+          this.errorMsg.set(err.error.detail);
+          console.log('msg:', this.errorMsg());
           this.isLoading.set(false);
         },
       });
@@ -188,7 +191,8 @@ export class AuthService {
           error: (err) => {
             console.log('refresh token:', err);
             this.errorMsg.set(err.error.detail);
-
+            console.log('msg:', this.errorMsg());
+            
             this.isLoading.set(false);
           },
         });
