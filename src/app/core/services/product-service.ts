@@ -31,6 +31,7 @@ export class ProductService {
   popularProducts = signal<IProduct[]>([]);
 
   productById = signal<IProduct | null>(null);
+  productByIdCategory = signal<number>(0);
 
   allProducts = signal<IProduct[]>([]);
   totalProducts = 0;
@@ -76,6 +77,16 @@ export class ProductService {
         console.log(this.productById());
 
         //get similar products
+        // this.getSimilarItems(data.data.categoryId);
+
+        if (data.data.categoryId) {
+          let category = data.data.categoryId;
+
+          this.productByIdCategory.set(category);
+          console.log('prod category:', this.productByIdCategory());
+
+          this.getSimilarItems(category, id);
+        }
 
         this.isLoading.set(false);
       },
@@ -146,6 +157,8 @@ export class ProductService {
     Take: number = 100,
     Page: number = 1,
     getMaxNum: boolean = true,
+    getSimilar: boolean = false,
+    productId?: number,
   ) {
     console.log('--------------------------');
     this.isLoading.set(true);
@@ -156,7 +169,7 @@ export class ProductService {
     let params = new HttpParams()
       .set('Take', Take)
       .set('Page', Page)
-      .set('MaxPrice', 100)
+      .set('MaxPrice', 50)
       .set('MinPrice', 0)
       .set('Query', '')
       .set('Rate', 0)
@@ -194,6 +207,18 @@ export class ProductService {
           return;
         }
 
+        // if (getSimilar) {
+        //   this.similarProducts.set(
+        //     data.data.products
+        //       .sort((a, b) => b.rate - a.rate)
+        //       .filter((p) => p.id === productId)
+        //       .slice(0, 3),
+        //   );
+        //   console.log('similar:', this.similarProducts());
+
+        //   this.isLoading.set(false);
+        // }
+
         this.productsData.set(data.data.products);
         console.log('currently displaying:', this.productsData());
         this.hasMore.set(data.data.hasMore);
@@ -211,20 +236,25 @@ export class ProductService {
 
   getFilteredCount(filters: IProductsFilters, Take: number = 100, Page: number = 1) {}
 
-  getSimilarItems(categoryId: number | undefined) {
+  getSimilarItems(categoryId: number | undefined, productId: number) {
     console.log('--------------------------');
     this.isLoading.set(true);
     this.errorMsg.set(null);
 
-    console.log(categoryId);
+    console.log('categryId', categoryId);
 
     this.http
       .get<IMetaData>(
-        `${this.BASE_URL}/api/products/filter?Take=100&Page=1&Query=&Vegetarian=false&Rate=1&MinPrice=1&MaxPrice=100&CatrgoryId=${categoryId}`,
+        `${this.BASE_URL}/api/products/filter?Take=100&Page=1&CatrgoryId=${categoryId}`,
       )
       .subscribe({
         next: (data) => {
-          this.similarProducts.set(data.data.products.sort((a, b) => b.rate - a.rate).slice(0, 3));
+          this.similarProducts.set(
+            data.data.products
+              .sort((a, b) => b.rate - a.rate)
+              .filter((p) => p.id !== productId)
+              .slice(0, 3),
+          );
           console.log('similar:', this.similarProducts());
 
           this.isLoading.set(false);

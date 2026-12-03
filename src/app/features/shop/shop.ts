@@ -81,7 +81,7 @@ export class Shop {
     };
 
     for (const [field, value] of Object.entries(changes)) {
-      queryParams[QUERY_KEYS[field as keyof IProductsFilters]] = value|| null;
+      queryParams[QUERY_KEYS[field as keyof IProductsFilters]] = value || null;
 
       this.router.navigate([], {
         relativeTo: this.route,
@@ -147,5 +147,8 @@ export class Shop {
     }
   }
 
-  spicyValue = '';
+  spicyValue = '0';
+  ratingValue = '0.0';
+  minRange = '0';
+  maxRange = '50';
 }

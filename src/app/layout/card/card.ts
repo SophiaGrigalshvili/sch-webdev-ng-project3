@@ -15,7 +15,6 @@ export class Card {
   cartService = inject(CartService);
   authService = inject(AuthService);
 
-
   @Input() dish!: IProduct;
   @Input() isDetails: boolean = false;
   @Input() isHome: boolean = false;

@@ -12,9 +12,10 @@ aside {
 
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 22px;
 
   h3 {
+    font-size: 26px;
     margin-bottom: 5px;
   }
 
@@ -23,14 +24,157 @@ aside {
     flex-direction: column;
     gap: 15px;
 
+    .formLabel {
+      font-size: 21px;
+    }
+
+    .formSearch {
+      padding: 10px;
+      background-color: #f4f4f4;
+      border: 1px solid #7e7e7e4e;
+      border-radius: 10px;
+
+      width: 100%;
+      box-shadow: 1px 1px 1px 2px #f4f4f43e;
+
+      transition: 0.18s;
+      font-size: 20px;
+      &:focus {
+        outline: none;
+        border: 1px solid #ff6b35;
+        box-shadow: 0px 0px 1px 3px #ff6b3560;
+      }
+    }
+
     .catrgotyWrapper {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      > div {
+      .caregoryDiv {
         display: flex;
-        gap: 5px;
+        gap: 7px;
+        align-items: center;
+
+        .catBtns {
+          background-color: #f4f4f4;
+          border: 1px solid #7e7e7e4e;
+          color: #f4f4f4;
+          font-size: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 5px;
+          height: 18px;
+          width: 18px;
+          box-shadow: 1px 1px 1px 2px #f4f4f43e;
+
+          transition: 1s;
+          cursor: pointer;
+
+          &:active {
+            background-color: #ff6b35;
+          }
+        }
+
+        .catBtns.active {
+          color: white;
+          background-color: #ff6b35;
+        }
       }
+    }
+  }
+
+  .formControlSwitch {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+
+    .vegBtn {
+      width: 45px;
+      height: 25px;
+      background-color: #efefef;
+      border: none;
+
+      align-items: center;
+      display: flex;
+      padding: 2px;
+      border-radius: 100px;
+
+      box-shadow: 1px 1px 1px 2px #f4f4f43e;
+
+      transition: 0.5s;
+      cursor: pointer;
+      div {
+        transition: 0.4s;
+        height: 21px;
+        width: 21px;
+        background-color: rgb(17, 16, 16);
+        border-radius: 100px;
+      }
+    }
+
+    .vegBtn.active {
+      background-color: #ff6b35;
+
+      div {
+        transform: translateX(20px);
+        background-color: white;
+      }
+    }
+  }
+
+  .formControlRange {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    .grayTxt {
+      color: #7e7e7e;
+    }
+
+    .starDiv {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #7e7e7e;
+      svg {
+        height: 20px;
+        fill: #ff9829;
+      }
+    }
+    .formRange::-moz-range-track {
+      background-color: #aeaeae5f;
+
+      height: 5px;
+      border-radius: 10px;
+    }
+    .formRange::-moz-range-progress {
+      background-color: #ff6b35;
+      width: 100%;
+      height: 5px;
+      border-radius: 10px;
+    }
+    .formRange::-moz-range-track {
+      border: none;
+    }
+    .formRange::-moz-range-thumb {
+      background-color: white;
+      border: 1px solid #ff6b35;
+    }
+  }
+
+  .clearBtn {
+    background-color: #e5e5e547;
+    border: 1px solid #7e7e7e5f;
+    color: black;
+    padding: 10px 14px;
+    border-radius: 10px;
+    transition: 0.2s;
+    font-size: 20px;
+    box-shadow: 1px 1px 1px 2px #f4f4f45e;
+
+    cursor: pointer;
+    &:hover {
+      background-color: #e5e5e5a2;
     }
   }
 }
@@ -141,16 +285,38 @@ aside {
   }
 
   aside {
-    display: none;
+    width: 320px;
+    position: absolute;
+    height: 100%;
+    position: fixed;
+    overflow: scroll;
+    top: 0;
+    left: -100%;
+    z-index: 10;
+    margin-top: 0;
+
+    padding: 100px 10px 80px 10px;
+
+    transition: all 0.6 ease-in-out;
+    background-color: white;
+    border-right: 1px solid #e5e5e5;
   }
 
   aside.active {
-    display: block;
+    left: 0;
+    transition: all 0.6 ease-in-out;
   }
 
   main {
     flex-direction: column;
     align-items: center;
+  }
+
+  .pageination {
+  }
+
+  .prodSect {
+    width: 100%;
   }
 }
 
@@ -179,5 +345,12 @@ aside {
     display: flex !important;
     flex-direction: column;
     width: 100% !important;
+  }
+
+  aside {
+    left: -320px;
+  }
+  aside.active {
+    left: 0;
   }
 }
