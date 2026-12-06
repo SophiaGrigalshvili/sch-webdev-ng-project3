@@ -238,6 +238,11 @@ main {
 }
 
 @media (max-width: 475px) {
+  .cartItem {
+    img {
+      height: 100%;
+    }
+  }
   .topDiv {
     margin-bottom: 15px !important;
   }
