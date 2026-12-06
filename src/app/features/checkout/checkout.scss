@@ -1,5 +1,5 @@
 main {
-  padding: 40px 4%;
+  padding: 40px 6%;
 
   h2 {
     font-size: 35px;
@@ -10,43 +10,245 @@ main {
     font-size: 20px;
     margin-bottom: 20px;
   }
-}
 
-.btnGroup {
-  background-color: white;
-  border: 1px solid #e5e5e5;
+  .cartContent {
+    display: flex;
+    padding: 15px 0;
+    column-gap: 25px;
 
-  width: fit-content;
-  border-radius: 15px;
-  overflow: hidden;
+    .cartItemsContainer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      row-gap: 25px;
 
-  font-size: 22px;
+      .cartItem {
+        width: 100%;
+        border: 1px solid rgba(0, 0, 0, 0.089);
+        box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.089);
+        border-radius: 20px;
+        overflow: hidden;
+        height: fit-content;
+        background-color: white;
 
-  button {
-    background-color: white;
+        padding: 25px;
 
-    border: none;
-    padding: 10px 13px;
-    cursor: pointer;
+        display: flex;
+        gap: 25px;
 
-    border-radius: 10px;
-    transition: 0.3s;
+        img {
+          height: 150px;
+          width: 150px;
+          object-fit: cover;
+          border-radius: 20px;
+        }
 
-    font-size: 20px;
-    &:hover {
-      background-color: #e5e5e562;
+        .itemInfo {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          width: 100%;
+
+          .topDiv {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+
+            .txtDiv {
+              display: flex;
+              flex-direction: column;
+              row-gap: 10px;
+              width: 100%;
+
+              .grayTxt {
+                width: 85%;
+              }
+            }
+
+            button {
+              background-color: transparent;
+              color: #e7000b;
+              padding: 14px 14px;
+              border-radius: 10px;
+              transition: 0.2s;
+              border: none;
+              height: fit-content;
+
+              cursor: pointer;
+              &:hover {
+                background-color: #e7000c0d;
+              }
+            }
+          }
+
+          .bottomDiv {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .priceDiv {
+              text-align: end;
+
+              display: flex;
+              flex-direction: column;
+              gap: 5px;
+
+              .orangeTxt {
+                color: #ff6b35;
+                font-weight: bold;
+                font-size: 22px;
+              }
+            }
+
+            .btnGroup {
+              background-color: white;
+              border: 1px solid #e5e5e5;
+
+              width: fit-content;
+              border-radius: 15px;
+              overflow: hidden;
+
+              font-size: 22px;
+              display: flex;
+              height: fit-content;
+
+              button {
+                background-color: white;
+
+                border: none;
+                padding: 6px 11px;
+                cursor: pointer;
+
+                border-radius: 10px;
+                transition: 0.3s;
+
+                font-size: 20px;
+                &:hover {
+                  background-color: #e5e5e562;
+                }
+                &:disabled {
+                  cursor: not-allowed;
+                  background-color: #e5e5e562;
+                }
+              }
+
+              span {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 6px 13px;
+              }
+            }
+          }
+        }
+      }
     }
-    &:disabled {
-      cursor: not-allowed;
-      background-color: #e5e5e562;
-    }
-  }
 
-  span {
-    padding: 10px 15px;
+    .checkoutSect {
+      width: 450px;
+      border: 1px solid rgba(0, 0, 0, 0.089);
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.089);
+      border-radius: 20px;
+      overflow: hidden;
+      height: fit-content;
+      background-color: white;
+
+      padding: 30px;
+
+      h2 {
+        font-size: 30px;
+        margin-bottom: 25px;
+      }
+
+      .totalsDiv {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        .totals {
+          display: flex;
+
+          width: 100%;
+          align-items: center;
+          justify-content: space-between;
+
+          p {
+            font-size: 18px;
+          }
+        }
+
+        .finalPrice {
+          margin-top: 5px;
+
+          .price {
+            color: #ff6b35;
+          }
+        }
+      }
+
+      > button {
+        background-color: #ff6b35;
+        color: white;
+        border: none;
+
+        padding: 14px 25px;
+        border-radius: 10px;
+        margin-top: 14px;
+
+        transition: 0.2s;
+        width: 100%;
+        font-size: 21px;
+
+        cursor: pointer;
+        &:hover {
+          background-color: #ff9829;
+        }
+      }
+    }
   }
 }
 
 .grayTxt {
   color: #737373;
+}
+
+@media (max-width: 1200px) {
+  .cartContent {
+    flex-direction: column;
+    row-gap: 45px;
+
+    .checkoutSect {
+      width: 100% !important;
+
+      h2 {
+        margin-bottom: 40px;
+      }
+      .totalsDiv {
+        gap: 30px;
+      }
+    }
+  }
+}
+
+@media (max-width: 610px) {
+  .descDiv {
+    display: none;
+  }
+}
+
+@media (max-width: 475px) {
+  .topDiv {
+    margin-bottom: 15px !important;
+  }
+  .bottomDiv {
+    flex-direction: column;
+    align-items: flex-start !important;
+
+    gap: 15px;
+
+    .priceDiv {
+      text-align: left !important;
+    }
+  }
 }
