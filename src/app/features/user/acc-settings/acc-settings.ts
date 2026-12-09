@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { UserService } from '../../../core/services/user-service';
 
 @Component({
@@ -10,11 +10,13 @@ import { UserService } from '../../../core/services/user-service';
 export class AccSettings {
   userService = inject(UserService);
 
-  deleteConfirm() {
-    const userAnswer = confirm('r you sure bruh');
+  isPromptOpen = signal<boolean>(false);
 
-    if (userAnswer) {
-      this.userService.deleteAccount();
-    }
+  promptToggle() {
+    this.isPromptOpen.set(!this.isPromptOpen());
+  }
+
+  deleteConfirm() {
+    this.userService.deleteAccount();
   }
 }

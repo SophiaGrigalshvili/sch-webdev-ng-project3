@@ -1,0 +1,123 @@
+.deleteAccSect {
+  display: flex;
+  flex-direction: column;
+  row-gap: 15px;
+
+  > h3 {
+    font-size: 22px;
+  }
+
+  > p {
+    font-size: 19px;
+    color: #737373;
+  }
+
+  .dangerDiv {
+    border: 1px solid #e7000b;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+
+    border-radius: 10px;
+    padding: 20px;
+
+    h3 {
+      color: #e7000b;
+    }
+
+    p {
+      color: #737373;
+    }
+
+    .deleteBtn {
+      background-color: #e7000c94;
+      color: white;
+      padding: 13px 17px;
+      border-radius: 10px;
+      transition: 0.2s;
+      font-size: 20px;
+
+      margin-top: 5px;
+
+      width: fit-content;
+      border: none;
+
+      cursor: pointer;
+      &:hover {
+        background-color: #e7000b;
+      }
+    }
+  }
+}
+
+.deleteDiv {
+  display: none;
+
+  margin-top: 20px;
+
+  flex-direction: column;
+  row-gap: 20px;
+
+  border-radius: 10px;
+  padding: 20px;
+
+  box-shadow: 1px 1px 3px 1px #e7000c62;
+  background-color: #fffdd9;
+  border: 1px solid #e7000b;
+
+  transition: all 0.2s ease-in-out;
+
+  h3 {
+    color: #e7000b;
+  }
+
+  p {
+    color: #b42c33;
+  }
+
+  .btnsDiv {
+    .closePrompt {
+      margin-right: 10px;
+
+      background-color: #edecec;
+      color: black;
+      padding: 13px 17px;
+      border-radius: 10px;
+      transition: 0.2s;
+      font-size: 20px;
+
+      border: 1px solid #d8d5d5;
+      margin-top: 5px;
+
+      width: fit-content;
+
+      cursor: pointer;
+      &:hover {
+        background-color: #f5f3f3;
+      }
+    }
+
+    .actualDelete {
+      background-color: #e7000c;
+      color: white;
+      padding: 13px 17px;
+      border-radius: 10px;
+      transition: 0.2s;
+      font-size: 20px;
+
+      margin-top: 5px;
+
+      width: fit-content;
+      border: none;
+
+      cursor: pointer;
+      &:hover {
+        background-color: #b10a12;
+      }
+    }
+  }
+}
+
+.deleteDiv.active {
+  display: flex;
+}

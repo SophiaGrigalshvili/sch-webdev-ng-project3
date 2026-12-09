@@ -2,12 +2,20 @@
   <h2>profile settings</h2>
 
   <div class="navDiv">
-    <a routerLink="/profile/">Personal Info</a>
-    <a routerLink="/profile/change-password">Change Password</a>
-    <a routerLink="/profile/settings">Account Settings</a>
+    <a
+      class="navLink"
+      routerLink="/profile/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Personal Info</a
+    >
+    <a class="navLink" routerLink="/profile/change-password" routerLinkActive="active"
+      >Change Password</a
+    >
+    <a class="navLink" routerLink="/profile/settings" routerLinkActive="active">Account Settings</a>
   </div>
 
-  <section>
+  <section class="userActualSect">
     <router-outlet></router-outlet>
   </section>
 </main>

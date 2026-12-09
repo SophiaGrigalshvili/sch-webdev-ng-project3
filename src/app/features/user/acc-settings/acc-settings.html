@@ -1,3 +1,24 @@
-<p>acc-settings works!</p>
+<section class="deleteAccSect">
+  <h3>Account Settings</h3>
+  <p class="grayTxt">Manage your account</p>
 
-<button (click)="deleteConfirm()">delete account</button>
+  <div class="dangerDiv">
+    <h3>Danger Zone</h3>
+    <p class="grayTxt">Once you delete your account, there is no going back. Please be certain.</p>
+
+    <button class="deleteBtn" (click)="promptToggle()">Delete My Account</button>
+  </div>
+</section>
+
+<div class="deleteDiv" [class.active]="isPromptOpen()">
+  <h3>Are you absolutely sure?</h3>
+  <p class="grayTxt">
+    This action cannot be undone. This will permanently delete your account and remove your data
+    from our servers.
+  </p>
+
+  <div class="btnsDiv">
+    <button class="closePrompt" (click)="promptToggle()">Cancel</button>
+    <button class="actualDelete" (click)="deleteConfirm()">Delete Account</button>
+  </div>
+</div>
