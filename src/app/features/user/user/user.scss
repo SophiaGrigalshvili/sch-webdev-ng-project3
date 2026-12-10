@@ -43,3 +43,16 @@ main {
     padding: 20px;
   }
 }
+
+@media (max-width: 600px) {
+  .navDiv {
+    display: flex !important;
+    flex-direction: column;
+
+    gap: 10px;
+
+    .navLink {
+      width: 100%;
+    }
+  }
+}

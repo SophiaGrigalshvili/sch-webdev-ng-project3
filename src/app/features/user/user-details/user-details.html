@@ -1,1 +1,143 @@
-<p>user-details works!</p>
+<section class="userForm">
+  @if (isLoading()) {
+    <div class="empty">
+      <span class="loader"></span>
+    </div>
+  } @else if (errorMsg()) {
+    <div class="empty">
+      <p>{{ errorMsg() }}</p>
+    </div>
+  } @else {
+    <div class="mainContainer">
+      <h3>Personal Information</h3>
+
+      <p>Update your personal details</p>
+
+      <div class="pfpSect">
+        @if (userPicture()) {
+          <img [src]="userPicture()" alt="👤" />
+        } @else {
+          <p>👤</p>
+        }
+      </div>
+
+      <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="profilePicture" class="form-label">Picture Link</label>
+          <input
+            type="text"
+            id="profilePicture"
+            name="profilePicture"
+            class="form-control"
+            autocomplete="profilePicture"
+            formControlName="profilePicture"
+          />
+        </div>
+
+        <div class="namesDiv">
+          <div class="form-group">
+            <label for="profileFirstName" class="form-label">First Name</label>
+            <input
+              type="text"
+              id="profileFirstName"
+              name="profileFirstName"
+              class="form-control"
+              placeholder="First name"
+              autocomplete="profileFirstName"
+              formControlName="profileFirstName"
+              [class.invalid]="profileFirstName.invalid && profileFirstName.touched"
+            />
+            @if (profileFirstName?.invalid && profileFirstName?.touched) {
+              <div class="invalid-feedback">
+                @if (profileFirstName?.errors?.['required']) {
+                  <span>First name is required.</span>
+                }
+              </div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="profileLastName" class="form-label">Last Name</label>
+            <input
+              type="email"
+              id="profileLastName"
+              name="profileLastName"
+              class="form-control"
+              placeholder="Last name"
+              autocomplete="profileLastName"
+              formControlName="profileLastName"
+              [class.invalid]="profileLastName.invalid && profileLastName.touched"
+            />
+            @if (profileLastName?.invalid && profileLastName?.touched) {
+              <div class="invalid-feedback">
+                @if (profileLastName?.errors?.['required']) {
+                  <span>Last name is required.</span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profileEmail" class="form-label">Email</label>
+          <input
+            type="email"
+            id="profileEmail"
+            name="profileEmail emailInput"
+            class="form-control"
+            placeholder="you@example.com"
+            autocomplete="profileEmail"
+            formControlName="profileEmail"
+            [class.invalid]="profileEmail.invalid && profileEmail.touched"
+          />
+          @if (profileEmail?.invalid && profileEmail?.touched) {
+            <div class="invalid-feedback">
+              @if (profileEmail?.errors?.['required']) {
+                <span>Email is required.</span>
+              } @else if (profileEmail?.errors?.['email']) {
+                <span>Enter a valid email address.</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="profilePhoneNum" class="form-label">Phone Number</label>
+          <input
+            type="text"
+            id="profilePhoneNum"
+            name="profilePhoneNum"
+            class="form-control"
+            formControlName="profilePhoneNum"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileAddress" class="form-label">Address</label>
+          <input
+            type="text"
+            id="profileAddress"
+            name="profileAddress"
+            class="form-control addressInput"
+            autocomplete="profileAddress"
+            formControlName="profileAddress"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profileAge" class="form-label">Age</label>
+          <input
+            type="number"
+            id="profileAge"
+            name="profileAge"
+            class="form-control"
+            autocomplete="profileAge"
+            formControlName="profileAge"
+          />
+        </div>
+
+        <button type="submit" class="submitBtn">Save Changes</button>
+      </form>
+    </div>
+  }
+</section>

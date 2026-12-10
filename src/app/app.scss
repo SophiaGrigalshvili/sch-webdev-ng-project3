@@ -2,3 +2,75 @@ main {
   padding-top: 80px;
   min-height: calc(100% - 80px);
 }
+
+.errorDiv {
+  position: absolute;
+  top: 40px;
+  left: calc(50% - 175px);
+  width: 350px;
+
+  min-height: 100px;
+  height: fit-content;
+  position: fixed;
+  z-index: 99999;
+  background-color: white;
+  border: 1px solid rgb(239, 77, 77);
+  border-radius: 10px;
+
+  box-shadow: 0px 0px 2px 1px rgba(239, 77, 77, 0.208);
+
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  animation: scrollDown 0.3s ease-in-out;
+  > h4 {
+    color: rgb(239, 77, 77);
+  }
+
+  > p {
+    color: #737373;
+    font-size: 18px;
+  }
+
+  > button {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+
+    background-color: rgb(226, 225, 225);
+    border: none;
+
+    height: 25px;
+    width: 25px;
+
+    border-radius: 100px;
+    color: #737373;
+
+    cursor: pointer;
+  }
+}
+
+.errorDiv.close {
+  display: none !important;
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-150px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-150px);
+  }
+}

@@ -1,3 +1,43 @@
+@if (userService.errorMsg()) {
+  <div class="errorDiv" [class.close]="isErrorDivActive">
+    <h4>Something went wrong!</h4>
+
+    <p>{{ userService.errorMsg() }}</p>
+
+    <button (click)="closeError()">X</button>
+  </div>
+}
+
+@if (authService.errorMsg()) {
+  <div class="errorDiv" [class.close]="isErrorDivActive">
+    <h4>Something went wrong!</h4>
+
+    <p>{{ authService.errorMsg() }}</p>
+
+    <button (click)="closeError()">X</button>
+  </div>
+}
+
+@if (cartService.errorMsg()) {
+  <div class="errorDiv" [class.close]="isErrorDivActive">
+    <h4>Something went wrong!</h4>
+
+    <p>{{ cartService.errorMsg() }}</p>
+
+    <button (click)="closeError()">X</button>
+  </div>
+}
+
+@if (productService.errorMsg()) {
+  <div class="errorDiv" [class.close]="isErrorDivActive">
+    <h4>Something went wrong!</h4>
+
+    <p>{{ productService.errorMsg() }}</p>
+
+    <button (click)="closeError()">X</button>
+  </div>
+}
+
 @if (router.url !== '/register' && router.url !== '/login' && router.url !== '/verify') {
   <app-header></app-header>
 }
